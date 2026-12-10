@@ -1,0 +1,8 @@
+{% extends "core/base.html" %}{% block title %}{{ t.storage }} — VerifyIt{% endblock %}
+{% block content %}<div class="wrap" style="padding-top:36px"><div style="max-width:760px;margin:auto">
+<section class="card"><h1>{{ t.up_h }}</h1><p class="m">{{ t.up_p }}</p>
+{% if uid %}<form method="post" enctype="multipart/form-data">{% csrf_token %}<label for="shot">JPG · PNG · WEBP</label><input id="shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp" required><button>{{ t.up_btn }}</button></form>
+{% else %}<a class="btn" href="/login/">{{ t.ev_login }}</a>{% endif %}</section>
+{% if uid %}<section class="card" style="margin-top:18px"><h2>{{ t.gal_h }}</h2>
+{% if files %}<div class="gal">{% for f in files %}<a href="{{ f.url }}" target="_blank" rel="noopener"><img src="{{ f.url }}" alt="" loading="lazy"></a>{% endfor %}</div>{% else %}<p class="m" style="margin:12px 0 0">{{ t.gal_empty }}</p>{% endif %}</section>{% endif %}
+</div></div>{% endblock %}

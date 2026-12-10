@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}{% block title %}VerifyIt{% endblock %}
+{% block hero %}<div class="hero"><div class="wrap" style="display:block">{% include "core/_nav.html" %}</div><div class="wrap" style="margin-top:36px"><div><h1>{{ t.h1 }}</h1><p>{{ t.sub }}</p></div>
+{% if demo %}<div class="phone" aria-hidden="true"><small>{{ t.demo_h }}</small><div class="bubble" dir="auto">{% for s in demo %}{% if s.f %}<mark>{{ s.t }}</mark>{% else %}{{ s.t }}{% endif %}{% endfor %}</div></div>{% endif %}</div></div>{% endblock %}
+{% block content %}<div class="wrap">
+{% if analysis %}<section class="report" aria-live="polite"><div class="verdict {{ analysis.risk_level }}"><small>{{ analysis.mode }}</small><h2>{{ analysis.label }}</h2><div class="gauge m{{ analysis.meter }}"><i></i><i></i><i></i></div><p>{{ analysis.explanation }}</p></div>
+<div class="body"><section><h3>{{ t.msg }}</h3><div class="said" dir="auto">{% for s in analysis.segments %}{% if s.f %}<mark>{{ s.t }}</mark>{% else %}{{ s.t }}{% endif %}{% endfor %}</div></section>
+<section><h3>{{ t.signs }}</h3><ul class="chk">{% for r in analysis.reasons %}<li dir="auto">{{ r }}</li>{% endfor %}</ul></section>
+<section><h3>{{ t.steps }}</h3><ul class="chk">{% for p in analysis.precautions %}<li dir="auto">{{ p }}</li>{% endfor %}</ul></section></div></section>
+<div style="height:28px"></div>{% endif %}
+<form class="sheet" method="post" action="/analyze/" {% if analysis %}style="margin-top:0"{% endif %}>{% csrf_token %}<label for="message">{{ t.label }}</label><textarea id="message" name="message" dir="auto" maxlength="5000" placeholder="{{ t.ph }}" required></textarea><div class="bar"><span></span><button>{{ t.btn }}</button></div></form>
+<section class="vault" id="evidence"><div><h2>{{ t.ev_h }}</h2><p>{{ t.ev_p }}</p></div>
+{% if email %}<form method="post" action="/upload/" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="next" value="home"><label for="shot">JPG · PNG · WEBP · 3 MB</label><input id="shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp" required><button class="go">{{ t.up_btn }}</button> <a href="/upload/" style="margin-inline-start:10px;font-weight:600">{{ t.gal_h }}</a></form>
+{% else %}<div class="lock"><span>{{ t.auth_p }}</span><a class="btn go" href="/login/">{{ t.ev_login }}</a></div>{% endif %}</section>
+<section class="seen"><h2>{{ t.local_h }}</h2><div class="pat">{% for title, text in local %}<div><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}</div></section></div>{% endblock %}
